@@ -121,6 +121,18 @@
     initialReminderFields.classList.toggle("hidden", !addInitialReminderCheck.checked);
   });
 
+  function toLocalDateTimeInput(value = new Date()) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 16);
+  }
+
+  function formatCommentDateTime(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+  }
   function openAddLeadModal() {
     leadForm.reset();
     document.getElementById("leadId").value = "";
@@ -141,6 +153,7 @@
     document.getElementById("phoneNumber").value = lead.phoneNumber;
     document.getElementById("companyName").value = lead.companyName;
     document.getElementById("mcNumber").value = lead.mcNumber;
+    document.getElementById("dotNumber").value = lead.dotNumber || "";
     document.getElementById("truckType").value = lead.truckType;
     document.getElementById("leadStatus").value = lead.status;
     document.getElementById("stateCode").value = lead.state;
@@ -160,11 +173,14 @@
     const phoneNumber = document.getElementById("phoneNumber").value.trim();
     const companyName = document.getElementById("companyName").value.trim();
     const mcNumber = document.getElementById("mcNumber").value.trim();
+    const dotNumber = document.getElementById("dotNumber").value.trim();
     const truckType = document.getElementById("truckType").value;
     const status = document.getElementById("leadStatus").value;
     const state = document.getElementById("stateCode").value.trim().toUpperCase();
     const zip = document.getElementById("zipCode").value.trim();
     const notes = document.getElementById("leadNotes").value.trim();
+    const notesDateTimeEl = document.getElementById("notesDateTime");
+    const notesDateTime = notesDateTimeEl && notesDateTimeEl.value ? notesDateTimeEl.value : new Date().toISOString();
 
     let targetLeadId = existingId;
 
@@ -173,8 +189,8 @@
       if (index !== -1) {
         appData.leads[index] = {
           ...appData.leads[index],
-          driverName, phoneNumber, companyName, mcNumber,
-          truckType, status, state, zip, notes,
+          driverName, phoneNumber, companyName, mcNumber, dotNumber,
+          truckType, status, state, zip, notes, notesDateTime,
           updatedAt: new Date().toISOString()
         };
       }
@@ -182,8 +198,8 @@
       targetLeadId = generateId("lead");
       appData.leads.unshift({
         id: targetLeadId,
-        driverName, phoneNumber, companyName, mcNumber,
-        truckType, status, state, zip, notes,
+        driverName, phoneNumber, companyName, mcNumber, dotNumber,
+        truckType, status, state, zip, notes, notesDateTime,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       });
@@ -501,7 +517,8 @@
         lead.driverName.toLowerCase().includes(query) ||
         lead.phoneNumber.toLowerCase().includes(query) ||
         lead.companyName.toLowerCase().includes(query) ||
-        lead.mcNumber.toLowerCase().includes(query)
+        lead.mcNumber.toLowerCase().includes(query) ||
+        (lead.dotNumber || "").toLowerCase().includes(query)
       );
     });
 
@@ -528,7 +545,7 @@
             <div class="lead-primary">${escapeHtml(lead.driverName)}</div>
             <div class="lead-secondary">${escapeHtml(lead.companyName)}</div>
           </td>
-          <td><strong>${escapeHtml(lead.mcNumber)}</strong></td>
+          <td><strong>${escapeHtml(lead.mcNumber)}</strong>${lead.dotNumber ? `<div class="lead-secondary">DOT: ${escapeHtml(lead.dotNumber)}</div>` : ""}</td>
           <td>${escapeHtml(lead.phoneNumber)}</td>
           <td>
             <div>${escapeHtml(lead.truckType)}</div>
@@ -536,7 +553,9 @@
           </td>
           <td><span class="status-badge ${badgeClass}">${escapeHtml(lead.status)}</span></td>
           <td>${reminderSummary}</td>
-          <td class="notes-cell">${escapeHtml(lead.notes || "—")}</td>
+          <td class="notes-cell">
+            ${lead.notes ? `<div>${escapeHtml(lead.notes)}</div><small style="display:block;margin-top:5px;color:#64748b;">Date: ${escapeHtml(formatCommentDateTime(lead.notesDateTime || lead.createdAt))}</small>` : "—"}
+          </td>
           <td class="text-right">
             <div class="table-actions">
               <button class="btn btn-sm btn-navy" onclick="window.dispatchApp.openReminders('${lead.id}')">Reminders</button>
@@ -693,6 +712,7 @@ if (exportExcelBtn) {
             "Phone Number": lead.phoneNumber || "",
             "Company Name": lead.companyName || "",
             "MC Number": lead.mcNumber || "",
+            "DOT Number": lead.dotNumber || "",
             "Truck Type": lead.truckType || "",
             "Status": lead.status || "",
             "State": lead.state || "",
@@ -782,3 +802,25 @@ document.getElementById("exportExcelBtn")?.addEventListener("click", () => {
   const savedLeads = JSON.parse(localStorage.getItem("dispatch_leads") || "[]");
   downloadLeadsAsExcel(savedLeads);
 });
+
+// --- Timestamped Note Helper ([YYYY-MM-DD HH:MM] Note text) ---
+function formatNoteTimestamp(dateObj = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const yyyy = dateObj.getFullYear();
+  const mm = pad(dateObj.getMonth() + 1);
+  const dd = pad(dateObj.getDate());
+  const hh = pad(dateObj.getHours());
+  const min = pad(dateObj.getMinutes());
+  return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+}
+
+function appendTimestampedNote(existingNotes, newNoteText, dateObj = new Date()) {
+  const cleanNote = String(newNoteText ?? "").trim();
+  if (!cleanNote) return String(existingNotes ?? "");
+
+  const stampedEntry = `[${formatNoteTimestamp(dateObj)}] ${cleanNote}`;
+  const current = String(existingNotes ?? "").trim();
+  return current ? `${current}\n${stampedEntry}` : stampedEntry;
+}
+
+window.appendTimestampedNote = appendTimestampedNote;
