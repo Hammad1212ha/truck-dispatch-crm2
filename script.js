@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   "use strict";
 
   const STORAGE_KEY = "dispatchflow_crm_data_v1";
@@ -121,18 +121,6 @@
     initialReminderFields.classList.toggle("hidden", !addInitialReminderCheck.checked);
   });
 
-  function toLocalDateTimeInput(value = new Date()) {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "";
-    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-    return local.toISOString().slice(0, 16);
-  }
-
-  function formatCommentDateTime(value) {
-    if (!value) return "";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
-  }
   function openAddLeadModal() {
     leadForm.reset();
     document.getElementById("leadId").value = "";
@@ -173,14 +161,12 @@
     const phoneNumber = document.getElementById("phoneNumber").value.trim();
     const companyName = document.getElementById("companyName").value.trim();
     const mcNumber = document.getElementById("mcNumber").value.trim();
-    const dotNumber = document.getElementById("dotNumber").value.trim();
+  const dotNumber = document.getElementById("dotNumber").value.trim();
     const truckType = document.getElementById("truckType").value;
     const status = document.getElementById("leadStatus").value;
     const state = document.getElementById("stateCode").value.trim().toUpperCase();
     const zip = document.getElementById("zipCode").value.trim();
     const notes = document.getElementById("leadNotes").value.trim();
-    const notesDateTimeEl = document.getElementById("notesDateTime");
-    const notesDateTime = notesDateTimeEl && notesDateTimeEl.value ? notesDateTimeEl.value : new Date().toISOString();
 
     let targetLeadId = existingId;
 
@@ -190,7 +176,7 @@
         appData.leads[index] = {
           ...appData.leads[index],
           driverName, phoneNumber, companyName, mcNumber, dotNumber,
-          truckType, status, state, zip, notes, notesDateTime,
+          truckType, status, state, zip, notes,
           updatedAt: new Date().toISOString()
         };
       }
@@ -199,7 +185,7 @@
       appData.leads.unshift({
         id: targetLeadId,
         driverName, phoneNumber, companyName, mcNumber, dotNumber,
-        truckType, status, state, zip, notes, notesDateTime,
+        truckType, status, state, zip, notes,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       });
@@ -247,7 +233,7 @@
     resetReminderForm(leadId);
     document.getElementById("reminderModalTitle").textContent = `Reminders — ${lead.driverName}`;
     document.getElementById("reminderModalLeadInfo").textContent =
-      `${lead.companyName} | ${lead.mcNumber} | ${lead.phoneNumber} | ${lead.truckType}`;
+      `${lead.companyName} | ${lead.mcNumber} | DOT ${lead.dotNumber || "-"} | ${lead.phoneNumber} | ${lead.truckType}`;
     renderLeadSpecificReminders(leadId);
     openModal("reminderModal");
   }
@@ -499,7 +485,7 @@
             <div class="reminder-item">
               <div>
                 <div class="reminder-lead-title">${escapeHtml(lead.driverName)} — ${escapeHtml(lead.companyName)}</div>
-                <div class="lead-secondary">${escapeHtml(lead.mcNumber)} &bull; ${escapeHtml(lead.truckType)} &bull; ${escapeHtml(lead.state)} ${escapeHtml(lead.zip)}</div>
+                <div class="lead-secondary">${escapeHtml(lead.mcNumber)} &bull; DOT ${escapeHtml(lead.dotNumber || "-")} &bull; ${escapeHtml(lead.truckType)} &bull; ${escapeHtml(lead.state)} ${escapeHtml(lead.zip)}</div>
               </div>
               <span class="status-badge ${badgeClass}">${escapeHtml(lead.status)}</span>
             </div>
@@ -517,8 +503,7 @@
         lead.driverName.toLowerCase().includes(query) ||
         lead.phoneNumber.toLowerCase().includes(query) ||
         lead.companyName.toLowerCase().includes(query) ||
-        lead.mcNumber.toLowerCase().includes(query) ||
-        (lead.dotNumber || "").toLowerCase().includes(query)
+        lead.mcNumber.toLowerCase().includes(query) || (lead.dotNumber || "").toLowerCase().includes(query)
       );
     });
 
@@ -545,7 +530,8 @@
             <div class="lead-primary">${escapeHtml(lead.driverName)}</div>
             <div class="lead-secondary">${escapeHtml(lead.companyName)}</div>
           </td>
-          <td><strong>${escapeHtml(lead.mcNumber)}</strong>${lead.dotNumber ? `<div class="lead-secondary">DOT: ${escapeHtml(lead.dotNumber)}</div>` : ""}</td>
+          <td><strong>${escapeHtml(lead.mcNumber)}</strong></td>
+        <td>${escapeHtml(lead.dotNumber || "")}</td>
           <td>${escapeHtml(lead.phoneNumber)}</td>
           <td>
             <div>${escapeHtml(lead.truckType)}</div>
@@ -553,9 +539,7 @@
           </td>
           <td><span class="status-badge ${badgeClass}">${escapeHtml(lead.status)}</span></td>
           <td>${reminderSummary}</td>
-          <td class="notes-cell">
-            ${lead.notes ? `<div>${escapeHtml(lead.notes)}</div><small style="display:block;margin-top:5px;color:#64748b;">Date: ${escapeHtml(formatCommentDateTime(lead.notesDateTime || lead.createdAt))}</small>` : "—"}
-          </td>
+          <td class="notes-cell">${escapeHtml(lead.notes || "—")}</td>
           <td class="text-right">
             <div class="table-actions">
               <button class="btn btn-sm btn-navy" onclick="window.dispatchApp.openReminders('${lead.id}')">Reminders</button>
@@ -686,7 +670,11 @@
     checkDueReminders();
     if (currentView === "reminders" || currentView === "dashboard") renderAll();
   }, 15000);
+<<<<<<< HEAD
 
+=======
+
+>>>>>>> b07beee (Add Excel export feature)
 
 // ---------- EXCEL_EXPORT_FEATURE ----------
 const exportExcelBtn = document.getElementById("exportExcelBtn");
@@ -712,7 +700,7 @@ if (exportExcelBtn) {
             "Phone Number": lead.phoneNumber || "",
             "Company Name": lead.companyName || "",
             "MC Number": lead.mcNumber || "",
-            "DOT Number": lead.dotNumber || "",
+      "DOT Number": lead.dotNumber || "",
             "Truck Type": lead.truckType || "",
             "Status": lead.status || "",
             "State": lead.state || "",
@@ -730,6 +718,7 @@ if (exportExcelBtn) {
                 "Company": lead?.companyName || "",
                 "Phone": lead?.phoneNumber || "",
                 "MC Number": lead?.mcNumber || "",
+      "DOT Number": lead?.dotNumber || "",
                 "Follow-up Date": rem.dueDateTime || "",
                 "Reminder Note": rem.note || "",
                 "Completed": rem.completed ? "Yes" : "No"
@@ -752,8 +741,13 @@ if (exportExcelBtn) {
         );
     });
 }
+<<<<<<< HEAD
 // ---------- END EXCEL_EXPORT_FEATURE ----------
 })();
+=======
+// ---------- END EXCEL_EXPORT_FEATURE ----------
+})();
+>>>>>>> b07beee (Add Excel export feature)
 
 // --- Export Leads to Excel (.csv) ---
 function escapeCsvCell(value) {
@@ -801,6 +795,7 @@ document.getElementById("exportExcelBtn")?.addEventListener("click", () => {
   // Agar aapki LocalStorage key ka naam kuch aur hai to yahan replace karein
   const savedLeads = JSON.parse(localStorage.getItem("dispatch_leads") || "[]");
   downloadLeadsAsExcel(savedLeads);
+<<<<<<< HEAD
 });
 
 // --- Timestamped Note Helper ([YYYY-MM-DD HH:MM] Note text) ---
@@ -824,3 +819,7 @@ function appendTimestampedNote(existingNotes, newNoteText, dateObj = new Date())
 }
 
 window.appendTimestampedNote = appendTimestampedNote;
+=======
+});
+>>>>>>> b07beee (Add Excel export feature)
+

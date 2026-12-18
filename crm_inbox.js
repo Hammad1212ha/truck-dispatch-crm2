@@ -1,0 +1,122 @@
+﻿window.CRM_INBOX = [
+    {
+        "id":  "6446655|14234443723",
+        "savedAt":  "2026-12-14 07:30:17",
+        "phone":  "+1 (423) 444-3723",
+        "dot":  "6446655",
+        "company":  "AR TT SOLUTIONS LLC",
+        "contact":  "istan Johnson",
+        "mcNumber":  "hamad",
+        "mcStatus":  "Unknown",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "7891010|12094968489",
+        "savedAt":  "2026-12-14 07:49:34",
+        "phone":  "+1 (209) 496-8489",
+        "dot":  "7891010",
+        "company":  "RED OOD CARGO INC",
+        "contact":  "RAHEEL SAMSON",
+        "mcNumber":  "MC63146013",
+        "mcStatus":  "Active",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "4020511|15627174071",
+        "savedAt":  "2026-12-14 08:23:35",
+        "phone":  "+1 (562) 717-4071",
+        "dot":  "4020511",
+        "company":  "ZAPOQ UI TR UCKING LLC",
+        "contact":  "8152 Beechw ood , South Gate , HECT HUGO OMER O GARCIA",
+        "mcNumber":  "MC-70654428",
+        "mcStatus":  "Active",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "9582364|17209107383",
+        "savedAt":  "2026-12-15 07:31:40",
+        "phone":  "+1 (720) 910-7383",
+        "dot":  "9582364",
+        "company":  "RAMG LLC",
+        "contact":  "undefined undefined",
+        "mcNumber":  "MC-55053655",
+        "mcStatus":  "Active",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "9215929|12814096613",
+        "savedAt":  "2026-12-15 08:38:16",
+        "phone":  "+1 (281) 409-6613",
+        "dot":  "9215929",
+        "company":  "OU CALL I WILL HA UL LLC",
+        "contact":  "Mitchell Fleming",
+        "mcNumber":  "MC-75784932",
+        "mcStatus":  "Active",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "4523259|3528578018",
+        "savedAt":  "2026-12-15 09:38:35",
+        "phone":  "3528578018",
+        "dot":  "4523259",
+        "company":  "MIDLINE FLORID A ENTERPRISES INC",
+        "contact":  "DER SHEPHERD",
+        "mcNumber":  "MC-81717077,MC-1804869",
+        "mcStatus":  "Pending",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "9576170|15512752728",
+        "savedAt":  "2026-12-15 13:09:02",
+        "phone":  "+1 (551) 275-2728",
+        "dot":  "9576170",
+        "company":  "INTERST TE EXPEDITIONS LLC",
+        "contact":  "",
+        "mcNumber":  "MC 66674578",
+        "mcStatus":  "Pending",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "4499653|16615490107",
+        "savedAt":  "2026-12-15 13:30:40",
+        "phone":  "+1 (661) 549-0107",
+        "dot":  "4499653",
+        "company":  "WEA VER TRANSPOR T SER VICES LLC",
+        "contact":  "ASON WEA VER",
+        "mcNumber":  "MC 57440627",
+        "mcStatus":  "Pending",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "6775158|16692058386",
+        "savedAt":  "2026-12-16 13:12:16",
+        "phone":  "+1 (669) 205-8386",
+        "dot":  "6775158",
+        "company":  "EGR PRIME TRANSPOR T LLC",
+        "contact":  "Eder Rodr iguez ega",
+        "mcNumber":  "MC-75487019",
+        "mcStatus":  "Active",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    },
+    {
+        "id":  "8641550|13215226607",
+        "savedAt":  "2026-12-17 12:55:29",
+        "phone":  "+1 (321) 522-6607",
+        "dot":  "8641550",
+        "company":  "OCKY OP LOGISTICS , LLC",
+        "contact":  "Shane Bro",
+        "mcNumber":  "MC-98140411",
+        "mcStatus":  "Pending",
+        "source":  "8x8 Dialer",
+        "dialerUser":  "john"
+    }
+];

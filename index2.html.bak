@@ -1,0 +1,405 @@
+<<<<<<< HEAD
+﻿<!DOCTYPE html>
+=======
+<!DOCTYPE html>
+>>>>>>> b07beee (Add Excel export feature)
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DispatchFlow | Truck Dispatching Lead Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<<<<<<< HEAD
+<div id="excelExportBar" style="padding:12px 20px;display:flex;justify-content:flex-end;"><button id="exportExcelBtn" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Export to Excel</button></div>
+
+=======
+>>>>>>> b07beee (Add Excel export feature)
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">DF</div>
+        <div class="brand-text">
+          <h1>DispatchFlow</h1>
+          <span>Lead &amp; Follow-Up CRM</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">&#9635;</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="leads">
+          <span class="nav-icon">&#9776;</span>
+          <span>Leads Directory</span>
+          <span id="navLeadsCount" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="reminders">
+          <span class="nav-icon">&#9200;</span>
+          <span>Follow-Up Reminders</span>
+          <span id="navDueBadge" class="nav-badge badge-danger hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="backup">
+          <span class="nav-icon">&#8645;</span>
+          <span>Backup &amp; Restore</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-note">
+          <strong>LocalStorage Mode</strong>
+          <p>All leads &amp; reminders are saved locally in your browser.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle" class="page-subtitle">Overview of carrier leads and scheduled follow-ups</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="enableNotificationsBtn" class="btn btn-outline">
+            &#128276; Enable Notifications
+          </button>
+          <button id="openAddLeadBtn" class="btn btn-primary">
+            + Add New Lead
+          </button>
+        </div>
+      </header>
+
+      <div id="dueAlertBanner" class="due-alert-banner hidden">
+        <div class="due-alert-content">
+          <span class="alert-pulse">!</span>
+          <div>
+            <strong id="dueAlertTitle">Follow-Up Reminder Due</strong>
+            <p id="dueAlertMessage"></p>
+          </div>
+        </div>
+        <div class="due-alert-actions">
+          <button id="viewDueRemindersBtn" class="btn btn-sm btn-light">View Reminders</button>
+          <button id="dismissBannerBtn" class="btn btn-sm btn-ghost-light">Dismiss</button>
+        </div>
+      </div>
+
+      <main class="content-area">
+        <section id="view-dashboard" class="view-section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Leads</span>
+              <strong id="statTotalLeads" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-new">
+              <span class="stat-label">New Leads</span>
+              <strong id="statNewLeads" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-interested">
+              <span class="stat-label">Interested Leads</span>
+              <strong id="statInterestedLeads" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-followup">
+              <span class="stat-label">Follow-ups Due</span>
+              <strong id="statFollowupsDue" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-converted">
+              <span class="stat-label">Converted Leads</span>
+              <strong id="statConvertedLeads" class="stat-value">0</strong>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Priority Follow-Ups (Overdue &amp; Today)</h3>
+                <button class="btn btn-sm btn-outline" data-jump="reminders">Manage All</button>
+              </div>
+              <div id="dashboardPriorityReminders" class="card-body"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Carrier Leads</h3>
+                <button class="btn btn-sm btn-outline" data-jump="leads">View Directory</button>
+              </div>
+              <div id="dashboardRecentLeads" class="card-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-leads" class="view-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <input
+                  type="text"
+                  id="leadSearchInput"
+                  placeholder="Search by driver name, phone, company, or MC number..."
+                />
+              </div>
+              <div class="filter-box">
+                <select id="leadStatusFilter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Interested">Interested</option>
+                  <option value="Follow-up">Follow-up</option>
+                  <option value="Not Interested">Not Interested</option>
+                  <option value="Converted">Converted</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Driver &amp; Company</th>
+                    <th>MC #</th>
+                    <th>Phone</th>
+                    <th>Equipment &amp; Location</th>
+                    <th>Status</th>
+                    <th>Reminders</th>
+                    <th>Comments / Notes</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody"></tbody>
+              </table>
+            </div>
+            <div id="leadsEmptyState" class="empty-state hidden">
+              <h4>No leads found</h4>
+              <p>Add your first owner-operator or fleet carrier lead, or clear your current search filter.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-reminders" class="view-section">
+          <div class="notice-box">
+            <strong>Browser Notification Notice:</strong> Reminders are checked automatically when this page opens and every 15 seconds while the tab remains open. Browser notifications require permission and <strong>may not trigger when your browser is completely closed</strong>.
+          </div>
+
+          <div class="reminders-layout">
+            <div class="card card-overdue">
+              <div class="card-header">
+                <h3 class="text-danger">Overdue Reminders <span id="countOverdue" class="pill pill-danger">0</span></h3>
+              </div>
+              <div id="overdueRemindersList" class="card-body reminder-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Today&apos;s Reminders <span id="countToday" class="pill pill-warning">0</span></h3>
+              </div>
+              <div id="todayRemindersList" class="card-body reminder-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Upcoming Reminders <span id="countUpcoming" class="pill pill-info">0</span></h3>
+              </div>
+              <div id="upcomingRemindersList" class="card-body reminder-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Completed Reminders <span id="countCompleted" class="pill pill-neutral">0</span></h3>
+              </div>
+              <div id="completedRemindersList" class="card-body reminder-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-backup" class="view-section">
+          <div class="backup-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Export Data (JSON Backup)</h3>
+              </div>
+              <div class="card-body">
+                <p class="muted-text">
+                  Download a complete JSON backup of all your leads and follow-up reminders. Keep regular backups so you never lose data if browser storage is cleared.
+                </p>
+                <div class="backup-summary" id="backupSummaryText"></div>
+                <button id="exportJsonBtn" class="btn btn-primary">Download JSON Backup</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Restore Data (Import JSON)</h3>
+              </div>
+              <div class="card-body">
+                <p class="muted-text">
+                  Restore leads and reminders from a previously exported <code>.json</code> backup file. Restoring will replace current data in LocalStorage.
+                </p>
+                <div class="form-group">
+                  <label for="importJsonFile">Select Backup JSON File</label>
+                  <input type="file" id="importJsonFile" accept=".json,application/json" />
+                </div>
+                <button id="importJsonBtn" class="btn btn-navy">Restore From File</button>
+                <p id="restoreStatusMsg" class="status-feedback"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="leadModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="leadModalTitle">Add New Lead</h3>
+        <button type="button" class="modal-close" data-close-modal="leadModal">&times;</button>
+      </div>
+      <form id="leadForm">
+        <input type="hidden" id="leadId" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="driverName">Driver Name *</label>
+              <input type="text" id="driverName" required placeholder="e.g. Marcus Vance" />
+            </div>
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number *</label>
+              <input type="tel" id="phoneNumber" required placeholder="e.g. (555) 234-5678" />
+            </div>
+            <div class="form-group">
+              <label for="companyName">Company Name *</label>
+              <input type="text" id="companyName" required placeholder="e.g. Vance Freight LLC" />
+            </div>
+            <div class="form-group">
+              <label for="mcNumber">MC Number *</label>
+              <input type="text" id="mcNumber" required placeholder="e.g. MC-123456" />
+            </div>
+            <div class="form-group">
+              <label for="truckType">Truck Type *</label>
+              <select id="truckType" required>
+                <option value="">Select Truck Type</option>
+                <option value="Dry Van">Dry Van</option>
+                <option value="Reefer">Reefer</option>
+                <option value="Flatbed">Flatbed</option>
+                <option value="Step Deck">Step Deck</option>
+                <option value="Box Truck">Box Truck</option>
+                <option value="Hotshot">Hotshot</option>
+                <option value="Power Only">Power Only</option>
+                <option value="Tanker">Tanker</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="leadStatus">Lead Status *</label>
+              <select id="leadStatus" required>
+                <option value="New">New</option>
+                <option value="Interested">Interested</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Converted">Converted</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="stateCode">State *</label>
+              <input type="text" id="stateCode" required maxlength="25" placeholder="e.g. TX" />
+            </div>
+            <div class="form-group">
+              <label for="zipCode">ZIP Code *</label>
+              <input type="text" id="zipCode" required maxlength="12" placeholder="e.g. 75201" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="leadNotes">Comments / Notes</label>
+            <textarea id="leadNotes" rows="3" placeholder="Preferred lanes, rate expectations, authority age, or dispatch notes..."></textarea>
+          </div>
+
+          <div id="initialReminderSection" class="initial-reminder-box">
+            <label class="checkbox-label">
+              <input type="checkbox" id="addInitialReminderCheck" />
+              <span>Schedule a follow-up reminder for this lead</span>
+            </label>
+            <div id="initialReminderFields" class="form-grid hidden" style="margin-top: 12px;">
+              <div class="form-group">
+                <label for="initialReminderDateTime">Reminder Date &amp; Time</label>
+                <input type="datetime-local" id="initialReminderDateTime" />
+              </div>
+              <div class="form-group">
+                <label for="initialReminderNote">Reminder Note</label>
+                <input type="text" id="initialReminderNote" placeholder="e.g. Send dispatch agreement &amp; W9" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="leadModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="reminderModal" class="modal-backdrop hidden">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="reminderModalTitle">Follow-Up Reminders</h3>
+          <p id="reminderModalLeadInfo" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="reminderModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="reminderForm" class="reminder-form-panel">
+          <input type="hidden" id="reminderLeadId" />
+          <input type="hidden" id="editingReminderId" />
+          <h4 id="reminderFormHeading">Add New Follow-Up Reminder</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reminderDateTime">Date &amp; Time *</label>
+              <input type="datetime-local" id="reminderDateTime" required />
+            </div>
+            <div class="form-group">
+              <label for="reminderNote">Reminder Note *</label>
+              <input type="text" id="reminderNote" required placeholder="e.g. Follow up on packet submission" />
+            </div>
+          </div>
+          <div class="form-actions-inline">
+            <button type="submit" id="saveReminderBtn" class="btn btn-primary btn-sm">Add Reminder</button>
+            <button type="button" id="cancelEditReminderBtn" class="btn btn-outline btn-sm hidden">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="lead-reminders-section">
+          <h4>Scheduled &amp; Past Reminders for This Lead</h4>
+          <div id="leadSpecificRemindersList" class="reminder-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="reminderModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+<<<<<<< HEAD
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
+
+
+=======
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+<button id="exportExcelBtn" type="button">Export to Excel</button>
+</body>
+</html>
+
+>>>>>>> b07beee (Add Excel export feature)
